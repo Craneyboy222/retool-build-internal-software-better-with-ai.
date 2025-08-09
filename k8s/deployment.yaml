@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: internal-tools-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: internal-tools
+  template:
+    metadata:
+      labels:
+        app: internal-tools
+    spec:
+      containers:
+      - name: frontend
+        image: myrepo/internal-tools-frontend:latest
+        ports:
+        - containerPort: 80
+      - name: backend
+        image: myrepo/internal-tools-backend:latest
+        ports:
+        - containerPort: 3000
+        env:
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: db-credentials
+              key: database_url
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: jwt-secret
+              key: secret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: internal-tools-service
+spec:
+  selector:
+    app: internal-tools
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80
+  type: LoadBalancer

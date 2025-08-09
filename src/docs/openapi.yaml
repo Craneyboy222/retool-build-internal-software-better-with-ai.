@@ -1,0 +1,193 @@
+openapi: 3.0.0
+info:
+  title: Internal Tools Builder API
+  description: API for building and managing internal tools
+  version: 1.0.0
+servers:
+  - url: https://api.example.com/v1
+paths:
+  /api/tools:
+    get:
+      summary: Retrieve list of tools
+      responses:
+        '200':
+          description: A list of tools
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Tool'
+    post:
+      summary: Create a new tool
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewTool'
+      responses:
+        '201':
+          description: Tool created
+  /api/tools/{id}:
+    get:
+      summary: Retrieve a specific tool
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A single tool
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tool'
+    put:
+      summary: Update a specific tool
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ToolUpdate'
+      responses:
+        '200':
+          description: Tool updated
+    delete:
+      summary: Delete a specific tool
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Tool deleted
+  /api/connections:
+    post:
+      summary: Create a new database/API connection
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewConnection'
+      responses:
+        '201':
+          description: Connection created
+    get:
+      summary: Retrieve connections
+      responses:
+        '200':
+          description: A list of connections
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Connection'
+  /api/users/login:
+    post:
+      summary: User authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Authentication success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+  /api/users/{id}:
+    get:
+      summary: Retrieve user details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: User details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+components:
+  schemas:
+    Tool:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        created_by:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+    NewTool:
+      type: object
+      properties:
+        name:
+          type: string
+        created_by:
+          type: integer
+    ToolUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+    Connection:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+        config:
+          type: object
+    NewConnection:
+      type: object
+      properties:
+        type:
+          type: string
+        config:
+          type: object
+    LoginRequest:
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+    AuthResponse:
+      type: object
+      properties:
+        token:
+          type: string
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        role:
+          type: string

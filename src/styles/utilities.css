@@ -1,0 +1,24 @@
+/* Utility styles */
+@import 'tailwindcss/utilities';
+
+.screen-reader-only {
+  @apply absolute w-px h-px -m-px overflow-hidden border-0;
+}
+
+.flex-center {
+  @apply flex items-center justify-center;
+}
+
+.text-error {
+  @apply text-red-600;
+}
+
+.loading-spinner {
+  @apply animate-spin h-5 w-5 border-t-2 border-b-2 border-blue-500;
+}
+
+.max-w-container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+}

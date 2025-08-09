@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model User {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  passwordHash String
+  role         String
+  tools        Tool[]
+  @@index([username])
+}
+model Tool {
+  id          Int        @id @default(autoincrement())
+  name        String
+  createdBy   Int
+  createdAt   DateTime   @default(now())
+  connections Connection[]
+  logs        Log[]
+  user        User       @relation(fields: [createdBy], references: [id])
+  @@index([name])
+}
+model Connection {
+  id     Int    @id @default(autoincrement())
+  toolId Int
+  type   String
+  config Json
+  tool   Tool   @relation(fields: [toolId], references: [id])
+}
+model Log {
+  id      Int      @id @default(autoincrement())
+  toolId  Int
+  action  String
+  timestamp DateTime @default(now())
+  tool    Tool      @relation(fields: [toolId], references: [id])
+}

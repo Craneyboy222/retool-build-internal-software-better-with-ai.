@@ -1,0 +1,19 @@
+monitoring:
+  provider: aws-cloudwatch
+  metrics:
+    - name: CPUUtilization
+      namespace: AWS/EC2
+      statistic: Average
+      period: 60
+      threshold: 70
+      evaluationPeriods: 5
+    - name: RequestCount
+      namespace: AWS/ApplicationELB
+      statistic: Sum
+      period: 60
+  alarms:
+    - actions:
+        - arn: arn:aws:sns:us-east-1:123456789012:NotifyMe
+      description: 'Alarm for high CPU usage'
+      threshold: 80
+      comparisonOperator: GreaterThanThreshold

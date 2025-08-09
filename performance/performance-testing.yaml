@@ -1,0 +1,22 @@
+performanceTesting:
+  tool: k6
+  scenarios:
+    - name: load-test
+      executor: constant-vus
+      vus: 100
+      duration: 30s
+      metrics:
+        - http_req_duration
+        - http_reqs
+    - name: spike-test
+      executor: stages
+      stages:
+        - duration: 10s
+          target: 200
+        - duration: 1m
+          target: 1000
+        - duration: 10s
+          target: 0
+      metrics:
+        - http_req_duration
+        - http_reqs

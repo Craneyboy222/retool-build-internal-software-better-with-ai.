@@ -1,0 +1,14 @@
+cdn:
+  provider: aws-cloudfront
+  distribution:
+    origins:
+      - domainName: example.com
+        originPath: /static
+    defaultCacheBehavior:
+      targetOriginId: S3-origin
+      viewerProtocolPolicy: redirect-to-https
+      minTTL: 3600
+      defaultTTL: 86400
+      maxTTL: 31536000
+    enabled: true
+    comment: 'Static assets CDN configuration'

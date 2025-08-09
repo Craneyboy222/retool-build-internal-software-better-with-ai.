@@ -1,0 +1,29 @@
+/* Initial migration */
+
+CREATE TABLE users (
+  id SERIAL PRIMARY KEY,
+  username VARCHAR(50) UNIQUE NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  role VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE tools (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  created_by INT REFERENCES users(id) ON DELETE CASCADE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE connections (
+  id SERIAL PRIMARY KEY,
+  tool_id INT REFERENCES tools(id) ON DELETE CASCADE,
+  type VARCHAR(50) NOT NULL,
+  config JSONB NOT NULL
+);
+
+CREATE TABLE logs (
+  id SERIAL PRIMARY KEY,
+  tool_id INT REFERENCES tools(id) ON DELETE CASCADE,
+  action VARCHAR(255),
+  timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboards
+  namespace: monitoring
+data:
+  internal-tools-dashboard.json: |
+    {
+      "dashboard": {
+        "uid": "internal-tools",
+        "title": "Internal Tools App",
+        "panels": [
+          {
+            "type": "graph",
+            "title": "Request Rate",
+            "targets": [
+              {
+                "expr": "rate(http_requests_total[5m])",
+                "format": "time_series"
+              }
+            ]
+          }
+        ]
+      }
+    }

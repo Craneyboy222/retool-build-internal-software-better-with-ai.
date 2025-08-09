@@ -1,0 +1,30 @@
+/* Component styles */
+@import 'tailwindcss/components';
+
+.header {
+  @apply bg-white shadow-md px-4 py-2 flex items-center justify-between;
+}
+
+.button-primary {
+  @apply bg-blue-600 text-white font-semibold py-2 px-4 rounded hover:bg-blue-700;
+}
+
+.card {
+  @apply bg-white shadow-lg rounded-lg overflow-hidden;
+}
+
+.modal {
+  @apply fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center;
+}
+
+.form-input {
+  @apply border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500;
+}
+
+.navbar {
+  @apply bg-gray-800 text-white flex items-center;
+}
+
+.nav-item {
+  @apply px-3 py-2 hover:bg-gray-700 rounded;
+}

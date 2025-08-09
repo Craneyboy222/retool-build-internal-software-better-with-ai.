@@ -1,0 +1,42 @@
+/* Global styles */
+@import 'tailwindcss/base';
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: #f4f6f8;
+  color: #333;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Ensure typography scales well on different devices */
+@media(min-width: 640px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+@media(min-width: 768px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+@media(min-width: 1024px) {
+  html {
+    font-size: 20px;
+  }
+}

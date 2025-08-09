@@ -1,0 +1,35 @@
+load_balancer:
+  type: application
+  listeners:
+    - protocol: HTTP
+      port: 80
+  targets:
+    - instance_ids: ['i-0123456789abcdef0']
+      health_check:
+        path: '/'
+        interval: 30
+        timeout: 5
+        unhealthy_threshold: 2
+        healthy_threshold: 5
+
+cdn:
+  provider: 'AWS CloudFront'
+  origins:
+    - domainName: 'example-bucket.s3.amazonaws.com'
+  defaultCacheBehavior:
+    targetOriginId: 'S3-example-bucket'
+    viewerProtocolPolicy: 'redirect-to-https'
+    allowedMethods: ['GET', 'HEAD']
+    cachedMethods: ['GET', 'HEAD']
+    defaultTTL: 86400
+    maxTTL: 31536000
+    minTTL: 60
+
+auto_scaling:
+  min_instances: 2
+  max_instances: 10
+  metrics:
+    - type: cpu_utilization
+      target_value: 50
+    - type: request_count_per_target
+      target_value: 1000

@@ -1,0 +1,13 @@
+{
+  "security": {
+    "encryption": "AES-256",
+    "sessionTimeout": 30
+  },
+  "logging": {
+    "level": "info",
+    "destination": "cloud"
+  },
+  "audit": {
+    "enabled": true
+  }
+}
